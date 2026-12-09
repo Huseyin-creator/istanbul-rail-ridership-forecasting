@@ -16,7 +16,7 @@ SEK = KOK / "outputs/sekiller"
 UYELER = json.loads((KOK / "ekip.json").read_text()) if (KOK / "ekip.json").exists() else []
 
 AD = {"mevsimsel_naif": "Mevsimsel naif (geçen hafta)", "tarihsel_ort": "Tarihsel ortalama profil",
-      "gbm": "Gradient boosting (HistGBM)", "mlp": "MLP", "lstm": "LSTM Seq2Seq + Bahdanau dikkat",
+      "gbm": "Gradient boosting (HistGBM)", "mlp": "MLP", "lstm": "LSTM Seq2Seq + Luong dikkat",
       "transformer": "Transformer (kodlayıcı)", "transformer_havasiz": "Transformer — hava özellikleri yok",
       "transformer_tatilsiz": "Transformer — tatil/okul özellikleri yok"}
 ANA = [k for k in ["mevsimsel_naif", "tarihsel_ort", "gbm", "mlp", "lstm", "transformer"] if k in M["genel"]]
@@ -168,7 +168,7 @@ def main():
         ["İstatistiksel (ARIMA/SARIMA, üstel düzeltme)", "Williams & Hoel (2003)", "Yorumlanabilir, az veri ister", "Doğrusal; tatil ve dış değişkenleri sınırlı ele alır; her seri ayrı model"],
         ["Klasik ML (ağaç topluluğu, SVR)", "Gradient boosting tabanları (Friedman, 2001)", "Tablo özelliklerinde güçlü, hızlı", "Zamansal bağımlılık elle özellik mühendisliği ister"],
         ["RNN / LSTM", "Ma vd. (2015); Liu vd. (2019) DeepPF", "Ardışık bağımlılığı öğrenir", "Uzun dizilerde yavaş, bilgi darboğazı"],
-        ["Kodlayıcı-çözücü + dikkat", "Sutskever vd. (2014); Bahdanau vd. (2015)", "Çok adımlı çıktı, hangi geçmişe bakıldığı görülebilir", "Hâlâ ardışık hesap"],
+        ["Kodlayıcı-çözücü + dikkat", "Sutskever vd. (2014); Bahdanau vd. (2015); Luong vd. (2015)", "Çok adımlı çıktı, hangi geçmişe bakıldığı görülebilir", "Hâlâ ardışık hesap"],
         ["Transformer tabanlı", "Vaswani vd. (2017); Lim vd. (2021) TFT; Zhou vd. (2021) Informer; Nie vd. (2023) PatchTST", "Uzun bağlam, paralel eğitim, bilinen gelecek girdileri", "Çok veri ister; basit doğrusal modellere karşı üstünlüğü tartışmalı (Zeng vd., 2023)"],
         ["Graf tabanlı uzamsal-zamansal", "Li vd. (2018) DCRNN; Yu vd. (2018) STGCN", "İstasyonlar arası ilişkiyi kullanır", "Ağ yapısı/istasyon düzeyi veri gerektirir"],
     ], [3.4, 4.2, 4, 4.4])
@@ -185,7 +185,7 @@ def main():
         "düzeltme. Böylece model örüntüyü sıfırdan öğrenmek yerine haftalık tekrardan sapmaları (tatil, hava, eğilim) öğrenir.")
     tablo(doc, ["Model", "Yapı", "Seçim gerekçesi"], [
         ["MLP", "Geçmiş 168 değer + tüm özellikler düzleştirilir → 2×512 GELU + dropout → 24 çıktı", "Ardışıklık varsayımı olmayan derin taban"],
-        ["LSTM Seq2Seq + dikkat", "2 katmanlı LSTM kodlayıcı (128) geçmişi okur; 2 katmanlı LSTM çözücü 24 gelecek saatin bilinen özelliklerini okur; Bahdanau dikkat her gelecek saat için geçmiş 168 saate ağırlık verir", "Zaman serisinin ardışık yapısına uygun; dikkat ağırlıkları yorumlanabilir; çözücü otoregresif olmadığı için hata birikmez"],
+        ["LSTM Seq2Seq + dikkat", "2 katmanlı LSTM kodlayıcı (128) geçmişi okur; 2 katmanlı LSTM çözücü 24 gelecek saatin bilinen özelliklerini okur; Luong (çarpımsal) dikkat her gelecek saat için geçmiş 168 saate ağırlık verir", "Zaman serisinin ardışık yapısına uygun; dikkat ağırlıkları yorumlanabilir; çözücü otoregresif olmadığı için hata birikmez"],
         ["Transformer", "192 jeton (168 geçmiş + 24 gelecek); jeton = [değer, gelecek bayrağı, özellikler] → 96 boyut + öğrenilebilir konum + hat gömmesi; 3 kodlayıcı katmanı, 4 başlık, pre-LN; gelecek jetonlarının çıktısı tahmin", "Uzak geçmişe (ör. 1 hafta önce aynı saat) doğrudan erişim, paralel eğitim, bilinen gelecek girdilerini doğal biçimde kullanma"],
     ], [3.2, 7.6, 5.2])
     tr_ = {k: v for k, v in M["egitim"].items() if v["tohum"] == 0 and not v["ozellik_yok"]}
@@ -252,6 +252,7 @@ def main():
     doc.add_heading("Kaynakça", level=1)
     for k in [
         "Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. ICLR.",
+        "Luong, M.-T., Pham, H., & Manning, C. D. (2015). Effective approaches to attention-based neural machine translation. EMNLP.",
         "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. Annals of Statistics, 29(5), 1189–1232.",
         "Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735–1780.",
         "İBB Açık Veri Portalı. Saatlik Toplu Ulaşım Veri Seti. https://data.ibb.gov.tr/dataset/hourly-public-transport-data-set",

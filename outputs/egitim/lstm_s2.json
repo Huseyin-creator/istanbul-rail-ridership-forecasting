@@ -1,0 +1,100 @@
+{
+ "model": "lstm",
+ "tohum": 2,
+ "lr": 0.001,
+ "batch": 256,
+ "parametre": 469321,
+ "ozellik_yok": "",
+ "en_iyi_dogrulama_wape": 0.05518556386232376,
+ "test_wape": 0.09397473186254501,
+ "gecmis": [
+  {
+   "epok": 1,
+   "egitim_kaybi": 0.10863211101109761,
+   "dogrulama_kaybi": 0.08089923919460128,
+   "dogrulama_mae": 956.3330688476562,
+   "dogrulama_wape": 0.07597024738788605,
+   "sure_sn": 31.9
+  },
+  {
+   "epok": 2,
+   "egitim_kaybi": 0.09414131305947702,
+   "dogrulama_kaybi": 0.07465963005668125,
+   "dogrulama_mae": 885.3712768554688,
+   "dogrulama_wape": 0.07033310830593109,
+   "sure_sn": 32.7
+  },
+  {
+   "epok": 3,
+   "egitim_kaybi": 0.07816437126387583,
+   "dogrulama_kaybi": 0.06895646261147563,
+   "dogrulama_mae": 815.322021484375,
+   "dogrulama_wape": 0.06476845592260361,
+   "sure_sn": 32.1
+  },
+  {
+   "epok": 4,
+   "egitim_kaybi": 0.06768464717177042,
+   "dogrulama_kaybi": 0.06320722191123442,
+   "dogrulama_mae": 761.1286010742188,
+   "dogrulama_wape": 0.06046338006854057,
+   "sure_sn": 32.1
+  },
+  {
+   "epok": 5,
+   "egitim_kaybi": 0.06131475244849789,
+   "dogrulama_kaybi": 0.059910140742951284,
+   "dogrulama_mae": 724.2785034179688,
+   "dogrulama_wape": 0.057536039501428604,
+   "sure_sn": 32.1
+  },
+  {
+   "epok": 6,
+   "egitim_kaybi": 0.05654633997032821,
+   "dogrulama_kaybi": 0.05899840496512338,
+   "dogrulama_mae": 705.7905883789062,
+   "dogrulama_wape": 0.05606737732887268,
+   "sure_sn": 32.7
+  },
+  {
+   "epok": 7,
+   "egitim_kaybi": 0.052598631444350216,
+   "dogrulama_kaybi": 0.058053446704699876,
+   "dogrulama_mae": 694.6901245117188,
+   "dogrulama_wape": 0.05518556386232376,
+   "sure_sn": 32.1
+  },
+  {
+   "epok": 8,
+   "egitim_kaybi": 0.049129948233324,
+   "dogrulama_kaybi": 0.0600803458273018,
+   "dogrulama_mae": 710.026611328125,
+   "dogrulama_wape": 0.056403882801532745,
+   "sure_sn": 33.3
+  },
+  {
+   "epok": 9,
+   "egitim_kaybi": 0.046143535918469994,
+   "dogrulama_kaybi": 0.05853415612665018,
+   "dogrulama_mae": 697.7836303710938,
+   "dogrulama_wape": 0.0554313138127327,
+   "sure_sn": 32.1
+  },
+  {
+   "epok": 10,
+   "egitim_kaybi": 0.04405632792327897,
+   "dogrulama_kaybi": 0.0585007759060718,
+   "dogrulama_mae": 694.0375366210938,
+   "dogrulama_wape": 0.05513372644782066,
+   "sure_sn": 31.9
+  },
+  {
+   "epok": 11,
+   "egitim_kaybi": 0.04249018606307223,
+   "dogrulama_kaybi": 0.05822378191448716,
+   "dogrulama_mae": 694.6407470703125,
+   "dogrulama_wape": 0.05518164485692978,
+   "sure_sn": 32.8
+  }
+ ]
+}

@@ -72,7 +72,7 @@ def main():
     tr = PencereVeri(v, baslangiclar(v, "egitim", adim=2))  # saatlik başlangıçlar çok benzer; 2 saatte bir
     va = PencereVeri(v, baslangiclar(v, "dogrulama", adim=2))
     te = PencereVeri(v, baslangiclar(v, "test"))
-    dl = lambda ds, k: DataLoader(ds, batch_size=a.batch if k else 1024, shuffle=k, num_workers=0, drop_last=k)
+    dl = lambda ds, k: DataLoader(ds, batch_size=a.batch if k else 256, shuffle=k, num_workers=0, drop_last=k)
     ytr, yva, yte = dl(tr, True), dl(va, False), dl(te, False)
 
     model = MODELLER[a.model](len(v.hatlar), v.x.shape[1]).to(d)

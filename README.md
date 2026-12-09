@@ -8,7 +8,7 @@
 | Yusuf Ayık | 23120205021 |
 | Ahmet Yasin Geldi | 23120205027 |
 
-İstanbul'daki raylı sistem hatlarının (Marmaray, M1, M2, M4, M5, M7, T1, T4, M3) saatlik turnike geçişlerini, **son 7 günü görerek sonraki 24 saat için** tahmin eden derin öğrenme modelleri. Bir LSTM kodlayıcı-çözücü (Bahdanau dikkatli) ve bir Transformer, klasik yöntemlerle karşılaştırılıyor. Modeller tatil, arife, okul tatili ve hava durumu gibi geleceği önceden bilinen bilgileri de kullanıyor.
+İstanbul'daki raylı sistem hatlarının (Marmaray, M1, M2, M4, M5, M7, T1, T4, M3) saatlik turnike geçişlerini, **son 7 günü görerek sonraki 24 saat için** tahmin eden derin öğrenme modelleri. Bir LSTM kodlayıcı-çözücü (Luong (çarpımsal) dikkatli) ve bir Transformer, klasik yöntemlerle karşılaştırılıyor. Modeller tatil, arife, okul tatili ve hava durumu gibi geleceği önceden bilinen bilgileri de kullanıyor.
 
 ## Sonuçlar
 
@@ -35,7 +35,7 @@ Ham veri yaklaşık 45 GB olduğu için repoya konmadı. `src/01_indir.py` her a
 | Tarihsel ortalama | Eğitim dönemindeki (hat, gün, saat) profili |
 | Gradient boosting | HistGradientBoosting, gecikme ve takvim özellikleri |
 | MLP | Düzleştirilmiş geçmiş ve özellikler, 2×512 |
-| **LSTM Seq2Seq + dikkat** | 2 katmanlı LSTM kodlayıcı-çözücü ve Bahdanau dikkat |
+| **LSTM Seq2Seq + dikkat** | 2 katmanlı LSTM kodlayıcı-çözücü ve Luong (çarpımsal) dikkat |
 | **Transformer** | 168 geçmiş ve 24 gelecek jeton, 3 katmanlı kodlayıcı |
 
 Tüm derin modeller global çalışıyor: tek model tüm hatları öğreniyor ve hat kimliği bir gömme vektörüyle veriliyor. Her pencere kendi geçmiş ortalamasına bölünerek normalize ediliyor (RevIN). Model geçen haftanın aynı saatine eklenecek farkı (artığı) tahmin ediyor. Kayıp fonksiyonu L1, optimizer AdamW ve kosinüs öğrenme oranı. Her model 3 farklı tohumla eğitildi.

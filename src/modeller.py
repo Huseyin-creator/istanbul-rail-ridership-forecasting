@@ -1,7 +1,7 @@
 """Karşılaştırılan derin öğrenme modelleri (hepsi global: tüm hatlar tek modelde, hat gömmesi ile).
 
 1. MLP         : geçmiş + gelecek özellikler düzleştirilir (en basit derin taban)
-2. LSTMSeq2Seq : LSTM kodlayıcı-çözücü + Bahdanau dikkat (Sutskever 2014; Bahdanau 2015)
+2. LSTMSeq2Seq : LSTM kodlayıcı-çözücü + Luong (çarpımsal) dikkat (Sutskever 2014; Bahdanau 2015; Luong 2015)
 3. Transformer : geçmiş ve gelecek saatler birer jeton; çözücüsüz kodlayıcı, gelecek
                  jetonlarının çıktısı tahmindir (Vaswani 2017; Lim 2021 TFT'deki
                  "bilinen gelecek girdileri" fikri)
@@ -32,13 +32,16 @@ class MLP(nn.Module):
         return b["y_hafta_once"] + self.ag(z)
 
 
-class BahdanauDikkat(nn.Module):
+class LuongDikkat(nn.Module):
+    """Çarpımsal (Luong "general") dikkat: skor = q^T W k.
+    Toplamsal (Bahdanau) dikkat (B, H, L, d) boyutlu ara tensör ürettiği için 168 adımlık
+    geçmişte bellek ~10 GB'a çıkıyordu; çarpımsal biçim yalnız (B, H, L) skor matrisi üretir."""
     def __init__(self, d):
         super().__init__()
-        self.W, self.U, self.v = nn.Linear(d, d, bias=False), nn.Linear(d, d), nn.Linear(d, 1, bias=False)
+        self.W = nn.Linear(d, d, bias=False)
 
     def forward(self, sorgu, anahtar):  # sorgu (B,H,d), anahtar (B,L,d)
-        e = self.v(torch.tanh(self.W(sorgu).unsqueeze(2) + self.U(anahtar).unsqueeze(1))).squeeze(-1)  # (B,H,L)
+        e = self.W(sorgu) @ anahtar.transpose(1, 2) / math.sqrt(sorgu.shape[-1])  # (B,H,L)
         a = e.softmax(-1)
         return a @ anahtar, a
 
@@ -49,7 +52,7 @@ class LSTMSeq2Seq(nn.Module):
         self.hat = nn.Embedding(n_hat, hat_boyut)
         self.kodlayici = nn.LSTM(1 + n_oz + hat_boyut, gizli, katman, batch_first=True, dropout=dropout)
         self.cozucu = nn.LSTM(1 + n_oz + hat_boyut, gizli, katman, batch_first=True, dropout=dropout)
-        self.dikkat = BahdanauDikkat(gizli)
+        self.dikkat = LuongDikkat(gizli)
         self.cikis = nn.Sequential(nn.Linear(2 * gizli, gizli), nn.GELU(), nn.Linear(gizli, 1))
         self.son_dikkat = None
 

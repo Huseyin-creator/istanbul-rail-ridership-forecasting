@@ -143,7 +143,7 @@ def main():
     fig.tight_layout(); fig.savefig(SEK / "ufuk_hatasi.png"); plt.close(fig)
 
     # 3) Kayıp eğrileri (tohum 0)
-    fig, axs = plt.subplots(1, len(derin), figsize=(4.2 * len(derin), 3.4), squeeze=False)
+    fig, axs = plt.subplots(1, max(len(derin), 1), figsize=(4.2 * max(len(derin), 1), 3.4), squeeze=False)
     for ax, k in zip(axs[0], derin):
         p = CIK / "egitim" / f"{k}_s0.json"
         if not p.exists():

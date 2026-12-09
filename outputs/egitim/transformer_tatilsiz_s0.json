@@ -1,0 +1,132 @@
+{
+ "model": "transformer",
+ "tohum": 0,
+ "lr": 0.0005,
+ "batch": 256,
+ "parametre": 282529,
+ "ozellik_yok": "resmi_tatil,arife,okul_tatili",
+ "en_iyi_dogrulama_wape": 0.0678914412856102,
+ "test_wape": 0.11100316792726517,
+ "gecmis": [
+  {
+   "epok": 1,
+   "egitim_kaybi": 0.16195736930496368,
+   "dogrulama_kaybi": 0.08326449877596381,
+   "dogrulama_mae": 990.2225952148438,
+   "dogrulama_wape": 0.07866240292787552,
+   "sure_sn": 88.6
+  },
+  {
+   "epok": 2,
+   "egitim_kaybi": 0.11530697956221744,
+   "dogrulama_kaybi": 0.08305339184416857,
+   "dogrulama_mae": 979.7516479492188,
+   "dogrulama_wape": 0.07783059775829315,
+   "sure_sn": 88.1
+  },
+  {
+   "epok": 3,
+   "egitim_kaybi": 0.1109466567176029,
+   "dogrulama_kaybi": 0.08229134504278762,
+   "dogrulama_mae": 975.5299682617188,
+   "dogrulama_wape": 0.07749523222446442,
+   "sure_sn": 89.1
+  },
+  {
+   "epok": 4,
+   "egitim_kaybi": 0.10952640324831009,
+   "dogrulama_kaybi": 0.08215533957748498,
+   "dogrulama_mae": 974.1134033203125,
+   "dogrulama_wape": 0.07738269865512848,
+   "sure_sn": 88.3
+  },
+  {
+   "epok": 5,
+   "egitim_kaybi": 0.10782037613019019,
+   "dogrulama_kaybi": 0.08142169036814513,
+   "dogrulama_mae": 960.6367797851562,
+   "dogrulama_wape": 0.07631213217973709,
+   "sure_sn": 90.3
+  },
+  {
+   "epok": 6,
+   "egitim_kaybi": 0.10508749952400308,
+   "dogrulama_kaybi": 0.08202190438933918,
+   "dogrulama_mae": 974.6179809570312,
+   "dogrulama_wape": 0.07742278277873993,
+   "sure_sn": 90.8
+  },
+  {
+   "epok": 7,
+   "egitim_kaybi": 0.10051411830118574,
+   "dogrulama_kaybi": 0.07793867772218739,
+   "dogrulama_mae": 923.0932006835938,
+   "dogrulama_wape": 0.07332970947027206,
+   "sure_sn": 88.4
+  },
+  {
+   "epok": 8,
+   "egitim_kaybi": 0.09690708611242571,
+   "dogrulama_kaybi": 0.07615209005687786,
+   "dogrulama_mae": 894.7483520507812,
+   "dogrulama_wape": 0.07107801735401154,
+   "sure_sn": 88.3
+  },
+  {
+   "epok": 9,
+   "egitim_kaybi": 0.09374301076460514,
+   "dogrulama_kaybi": 0.07601263021675751,
+   "dogrulama_mae": 893.2637939453125,
+   "dogrulama_wape": 0.07096008211374283,
+   "sure_sn": 88.7
+  },
+  {
+   "epok": 10,
+   "egitim_kaybi": 0.09174196008543611,
+   "dogrulama_kaybi": 0.07429635148818044,
+   "dogrulama_mae": 870.7744140625,
+   "dogrulama_wape": 0.06917354464530945,
+   "sure_sn": 88.7
+  },
+  {
+   "epok": 11,
+   "egitim_kaybi": 0.09049193935247245,
+   "dogrulama_kaybi": 0.07378108105655075,
+   "dogrulama_mae": 863.6495971679688,
+   "dogrulama_wape": 0.06860755383968353,
+   "sure_sn": 87.6
+  },
+  {
+   "epok": 12,
+   "egitim_kaybi": 0.08960565753970377,
+   "dogrulama_kaybi": 0.07382242533013592,
+   "dogrulama_mae": 861.3828125,
+   "dogrulama_wape": 0.06842748820781708,
+   "sure_sn": 88.5
+  },
+  {
+   "epok": 13,
+   "egitim_kaybi": 0.08902601329896943,
+   "dogrulama_kaybi": 0.0734431306252329,
+   "dogrulama_mae": 857.15087890625,
+   "dogrulama_wape": 0.06809130311012268,
+   "sure_sn": 89.2
+  },
+  {
+   "epok": 14,
+   "egitim_kaybi": 0.08872443348957053,
+   "dogrulama_kaybi": 0.07340141969418192,
+   "dogrulama_mae": 854.635009765625,
+   "dogrulama_wape": 0.0678914412856102,
+   "sure_sn": 87.8
+  },
+  {
+   "epok": 15,
+   "egitim_kaybi": 0.0886021691337556,
+   "dogrulama_kaybi": 0.0733568499299581,
+   "dogrulama_mae": 854.9443359375,
+   "dogrulama_wape": 0.06791601330041885,
+   "sure_sn": 87.4
+  }
+ ]
+}

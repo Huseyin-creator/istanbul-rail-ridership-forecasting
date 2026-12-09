@@ -70,8 +70,9 @@ def main():
             for h in range(24):
                 m = (dw == d) & (hr == h)
                 prof[k, d, h] = yy[m].mean()
-    zz = z[t[:, None] + np.arange(H)[None]]
-    p = prof[n[:, None], zz.day_of_week.values.reshape(-1, H), zz.hour.values.reshape(-1, H)] * olcek[:, None]
+    ix = t[:, None] + np.arange(H)[None]
+    dw_all, hr_all = np.asarray(z.day_of_week), np.asarray(z.hour)
+    p = prof[n[:, None], dw_all[ix], hr_all[ix]] * olcek[:, None]
     kaydet("tarihsel_ort", p, gel, ote)
 
     # GBM
