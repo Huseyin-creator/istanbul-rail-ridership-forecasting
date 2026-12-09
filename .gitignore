@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.DS_Store
+.claude/
+.crew-chief/
+data/raw/
+data/interim/
+data/indir.log
+outputs/tahminler/
+*.log
+data/interim_yedek/
+outputs/egitim.log
+egitim_hatti.sh
+ilerleme.sh
+Derin_Ogrenme_Donem_Projesi_Yonergesi.pdf
+nohup.out
