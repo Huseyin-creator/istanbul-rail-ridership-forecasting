@@ -12,8 +12,25 @@
 
 ## Sonuçlar
 
-<!-- SONUCLAR -->
-Sonuçlar `outputs/metrics.json` dosyasında, grafikler `outputs/sekiller/` klasöründe, ayrıntılı rapor `Rapor.docx` dosyasında.
+Test dönemi: 2024-01-01 → 2024-07-25, 9 hat. Ana metrik WAPE (gece saatlerinde gerçek değer ~0 olduğu için MAPE kararsız). Derin modeller 3 tohum ortalaması.
+
+| Model | WAPE | MAE | RMSE |
+|---|---|---|---|
+| Mevsimsel naif (geçen hafta) | %12,69 | 1.645 | 3.899 |
+| Tarihsel ortalama | %12,33 | 1.599 | 3.166 |
+| MLP | %9,84 ± 0,08 | 1.275 | 2.723 |
+| Transformer | %9,67 ± 0,19 | 1.254 | 2.885 |
+| Gradient boosting | %9,19 | 1.191 | 2.353 |
+| **LSTM Seq2Seq + dikkat** | **%9,15 ± 0,20** | **1.187** | 2.406 |
+
+- LSTM, mevsimsel naife göre hatayı %27,9 azalttı; GBM ile fark küçük (%9,15 vs %9,19).
+- Fark resmi tatil/arife günlerinde açılıyor: naif %45,1, GBM %21,7, LSTM %19,6 (normal iş gününde GBM %7,7, LSTM %7,9).
+- Ablasyon (Transformer): tatil/okul özellikleri çıkınca %9,67 → %11,10; hava çıkınca → %10,27.
+- En kötü günler: 1 Mayıs, Yılbaşı, Kurban Bayramı. Ayrıntı: `outputs/metrics.json`, `outputs/sekiller/`, `Rapor.docx`.
+
+## Sunum
+
+`sunum/Sunum.pptx` (10 slayt, konuşmacı notlarıyla) ve `sunum/Konusma_Metni.md` (slayt başına konuşma metni, ~5-6 dk + demo).
 
 ## Veri
 
