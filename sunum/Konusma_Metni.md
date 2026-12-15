@@ -22,7 +22,7 @@ Literatürden iki ders çıkardık. Birincisi: haftalık tekrarı güçlü seril
 
 ## Slayt 5 · Yusuf · 2:35–3:20
 
-Teşekkürler Hüseyin. Ana modelimiz LSTM Seq2Seq ve Luong dikkat. İki katmanlı bir LSTM kodlayıcı geçmiş 168 saati okuyor. İki katmanlı çözücü ise gelecek 24 saatin bilinen özelliklerini, yani tatil, hava ve saat bilgisini okuyor. Dikkat mekanizması her gelecek saat için geçmişin hangi saatlerine bakacağını seçiyor ve çıktı, geçen haftanın aynı saatine eklenen düzeltme oluyor. Bu mimariyi seçtik çünkü zaman serisinin ardışık yapısına uygun, dikkat ağırlıkları yorumlanabilir ve çözücü otoregresif olmadığı için hata birikmiyor. Karşılaştırma için bir de Transformer kodlayıcı ve MLP kurduk.
+Teşekkürler Hüseyin. Ana modelimiz LSTM Seq2Seq ve Luong dikkat. İki katmanlı bir LSTM kodlayıcı geçmiş 168 saati okuyor. İki katmanlı çözücü ise gelecek 24 saatin bilinen özelliklerini, yani tatil, hava ve saat bilgisini okuyor. Dikkat mekanizması her gelecek saat için geçmişin hangi saatlerine bakacağını seçiyor ve çıktı, geçen haftanın aynı saatine eklenen düzeltme oluyor. Bu mimariyi seçtik çünkü zaman serisinin ardışık yapısına uygun, dikkat ağırlıkları incelenebilir ve çözücü otoregresif olmadığı için hata birikmiyor. Karşılaştırma için bir de Transformer kodlayıcı ve MLP kurduk.
 
 ## Slayt 6 · Yusuf · 3:20–3:55
 
@@ -42,9 +42,9 @@ Hata analizine bakınca, normal iş gününde GBM ile LSTM neredeyse aynı: yüz
 
 [5:50 · Tahmin sekmesi] Hat Marmaray, gün 10 Nisan 2024, yani Ramazan Bayramı; arayüz zaten bu seçimle açılıyor. "Tahmin et"e basıyorum. Siyah çizgi gerçek değer ve modelden gizli. Kesikli çizgi geçen haftanın aynı günü, yani naif taban: bayramı kaçırıyor. Modellerin tahmini gerçeğe daha yakın. Alttaki tabloda her modelin günlük hatası var.
 
-[6:50 · Senaryo sekmesi] Burada "ya şöyle olsaydı?" diye soruyoruz. Gün olarak normal bir iş günü seçiyorum, mesela 16 Nisan, modeli LSTM bırakıp "Bu gün resmi tatil olsun"u işaretliyorum ve çalıştırıyorum. Tahmin iş günü zirvelerinden tatil profiline doğru kayıyor. Sonra yağışı artırıp sıcaklığı değiştirerek tekrar bakıyorum; model havaya da tepki veriyor, ama ablasyonda gördüğümüz gibi tatil bilgisi daha belirleyici.
+[6:50 · Senaryo sekmesi] Burada "ya şöyle olsaydı?" diye soruyoruz. Hattı M2, günü normal bir iş günü olan 5 Mart Salı yapıyorum; model LSTM. "Bu gün resmi tatil olsun"u işaretleyip çalıştırıyorum: sabahki işe gidiş zirvesi neredeyse yarıya iniyor, günlük toplam yaklaşık yüzde 24 düşüyor. Şimdi tatili kaldırıp yağışı artırıyorum; model yağmurlu günde yolcunun azaldığını da öğrenmiş, ama ablasyonda gördüğümüz gibi tatil bilgisi daha belirleyici.
 
-[8:10 · Dikkat haritası] Son olarak "Göster"e basıyorum. Burada LSTM'in her tahmin saatinde geçmiş 168 saatin hangisine baktığını görüyoruz; ağırlık büyük ölçüde bir hafta önceki aynı saatte toplanıyor. Yani model, taban mantığını kendi başına öğrenmiş.
+[8:10 · Dikkat haritası] Son olarak "Göster"e basıyorum: LSTM'in her tahmin saatinde geçmiş 168 saatin hangisine baktığı. Dikkat beklediğimizden dağınık; geçen haftanın değerini modele zaten artık yapısıyla verdiğimiz için onu yeniden aramasına gerek kalmıyor.
 
 ## Slayt 10 · Ahmet Yasin · 8:40–9:25
 
@@ -56,8 +56,9 @@ Hata analizine bakınca, normal iş gününde GBM ile LSTM neredeyse aynı: yüz
 
 - `uv run python app.py` önceden açık, tarayıcıda http://127.0.0.1:7860
 - Tahmin: MARMARAY + 2024-04-10 (varsayılan açılış)
-- Senaryo: 2024-04-16 (Salı), LSTM, "resmi tatil olsun" işaretli → tahminin tatil profiline kaydığını ÖNCEDEN dene
-- Dikkat haritası: "Göster"e basıp bir hafta önceki saate yoğunlaştığını ÖNCEDEN doğrula, konuşma metnindeki cümle buna dayanıyor
+- Senaryo: hat M2, gün 2024-03-05 (Salı), model LSTM (varsayılan), "resmi tatil olsun" işaretli → günlük toplam yaklaşık %-24, sabah zirvesi yaklaşık yarıya iner. Sonra tatili kaldırıp yağışı 10 mm yap → yaklaşık %-16. (Marmaray'da tatil senaryosu toplamı %+5 artırır; demoda gösterme, soru gelirse aşağıdaki cevabı kullan)
+- Hat seçimi üstte ve tüm sekmeler için ortak: senaryodan sonra hat M2 olarak kalır, dikkat haritası için sorun değil
+- Dikkat haritası: dağınık görünür, tek bir odak yoktur; konuşma metni bunu dürüstçe söylüyor
 
 ## Olası sorular
 
@@ -65,3 +66,8 @@ Hata analizine bakınca, normal iş gününde GBM ile LSTM neredeyse aynı: yüz
 - **Neden MAPE değil?** Gece saatlerinde gerçek değer sıfıra yakın, MAPE patlar.
 - **Veri sızıntısı var mı?** Bölme kronolojik, hiperparametre ve erken durdurma doğrulama setiyle, test eğitimde hiç görülmedi. Normalizasyon pencerenin kendi geçmişiyle.
 - **Hava verisi gerçek değer mi?** Evet, gerçekleşen değerler; kusursuz hava tahmini varsayımı, sınırlılık olarak söylüyoruz.
+- **LSTM ile GBM farkı anlamlı mı?** Hayır, genel WAPE'de fark (0,04 puan) LSTM'in tohumlar arası std'sinden (0,20) küçük. RMSE ve günlük toplamda GBM daha iyi. Derin modelin farkı tatil/arifede.
+- **Dikkat neden dağınık, "yorumlanabilir" demediniz mi?** Geçen haftanın değeri artık yapısıyla doğrudan veriliyor, dikkatin onu bulması gerekmiyor. Yorumlanabilirlik beklediğimizden sınırlı çıktı; raporda sınırlılık olarak yazdık.
+- **Tatil senaryosunda Marmaray neden düşmüyor?** Gerçek veride de öyle: hafta içi tatillerde M2 medyan %-34, Marmaray %+4 (sahil, şehirlerarası, gezi yolculuğu).
+- **Doğrulama hatası (%5,5) neden testten (%9,2) düşük?** Doğrulama dönemi (2023'ün 2. yarısı) neredeyse hiç bayram içermiyor; test dönemi yılbaşı, iki bayram ve 1 Mayıs'ı içeriyor.
+- **1 Mayıs'ta neden %67 hata?** O gün Valilik kararıyla M2, M7 ve T1'de bazı istasyonlar kapatıldı; veride M2'nin yolcusu %78, T1'in %66 düştü. Bu bilgi modelde yok.
