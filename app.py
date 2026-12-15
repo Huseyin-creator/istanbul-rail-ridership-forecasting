@@ -145,7 +145,7 @@ with gr.Blocks(title="İstanbul Raylı Sistem Yolcu Tahmini") as demo:
         b1.click(sekil_tahmin, [hat, gun, sec], [g1, t1])
     with gr.Tab("Senaryo: ya ... olsaydı?"):
         with gr.Row():
-            mdl = gr.Radio([k for k in AD if k in MODEL], value="lstm" if "lstm" in MODEL else next(iter(MODEL), None), label="Model")
+            mdl = gr.Radio([k for k in AD if k in MODEL], value=next(iter(MODEL), None), label="Model")
             tat = gr.Checkbox(label="Bu gün resmi tatil olsun")
             yag = gr.Slider(0, 15, 0, step=0.5, label="Her saat yağış (mm)")
             sic = gr.Slider(-15, 15, 0, step=1, label="Sıcaklık farkı (°C)")
