@@ -158,24 +158,26 @@ Son olarak Yusuf kısa bir canlı demo gösterecek.
 
 ## Slayt 10
 
-YUSUF — 6:45–7:35
+YUSUF — 6:45–7:30
 
-Teşekkürler Hüseyin. Modeli kısaca canlı görelim.
+Teşekkürler Hüseyin, modeli kısaca canlı görelim.
 
 [EKRAN PAYLAŞIMINDA TARAYICI SEKMESİNE GEÇ]
 
 [“Tahmin” SEKMESİNDE “Hazır örnek” DÜĞMESİNE BAS]
 
-Marmaray'da bayram günü: Siyah çizgi gerçek, yeşil çizgi bizim modelimiz. Geçen haftayı kopyalamak yüzde 44 yanılıyor, modelimiz yüzde 11.
+Marmaray'da akşam altı için model 47 bin dedi, gerçek 49 bin çıktı.
 
-[“Senaryo: ya ... olsaydı?” SEKMESİNDE “1 · Tatil olsaydı” DÜĞMESİNE BAS]
+O gün Ramazan Bayramı'ydı. Geçen haftaya bakıp plan yapsak 68 bin kişi beklerdik.
 
-Normal bir salı günü tatil olsaydı, modele göre yolcu yaklaşık yüzde 24 azalırdı.
+[“Senaryo” SEKMESİNDE “1 · Tatil olsaydı” DÜĞMESİNE BAS]
+
+Tatil olsaydı 132 bin kişi daha az binerdi.
 
 [“Dikkat haritası” SEKMESİNDE “Hazır örnek” DÜĞMESİNE BAS]
 
-Burada da modelin geçmişte nereye baktığını görüyoruz. Bu örnekte en çok bir önceki pazara bakmış.
+Model tahmin ederken en çok 7 Nisan Pazar gününe baktı.
 
 [SUNUMA DÖN]
 
-Dinlediğiniz için teşekkür ederiz. Sorularınızı alabiliriz.
+Dinlediğiniz için teşekkür ederiz, sorularınızı alabiliriz.
